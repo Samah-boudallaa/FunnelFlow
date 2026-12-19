@@ -102,9 +102,9 @@ s:[[3,"Segmenter le tunnel par appareil","Reprendre l’exploration de D, ajoute
 s:[[4,"Identifier l’étape prioritaire","À partir de D et E : où la perte est-elle la plus forte et la plus actionnable ?",2,""],[5,"Formuler 2 hypothèses et choisir","Exemples : frais plus visibles, formulaire simplifié, réassurance. Justifier la prioritaire.",3,""],[5,"Concevoir le protocole A/B","Objectif, population, versions, répartition, durée, KPI principal, garde-fous, règle de décision. Rien n’est déployé sur le vrai site.",4,""],[6,"Recommandations, limites, conclusion","Classer par impact et facilité ; rappeler GA4 seul, données historiques, corrélation ≠ causalité.",3,""]]}];
 var DAYS=["Lancement et cadrage","Collecte dans GA4","Analyses de pôle","Mise en commun","Diagnostic et A/B","Assemblage du rapport","Relecture et oral"];
 var DL=[["Rapport écrit structuré (assemblage)","A"],["Captures GA4 commentées","B"],["Dictionnaire des KPI","C"],["Tunnel chiffré","D"],["Segmentation et cohortes","E"],["Hypothèses, protocole A/B, recommandations et limites","F"],["Dashboard Looker Studio (si validé par l’enseignante)","*"]];
-var S={off:0,st:{},dl:{},day:1,tab:"home",me:0,th:""};
-try{var r=localStorage.getItem("ff3");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-function sv(){try{localStorage.setItem("ff3",JSON.stringify(S))}catch(e){}}
+var S={off:2,st:{},dl:{},day:1,tab:"home",me:0,th:""};
+try{var r=localStorage.getItem("ff4");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function sv(){try{localStorage.setItem("ff4",JSON.stringify(S))}catch(e){}}
 function pk(i){return(i-S.off+12)%6}
 function ordr(){return[0,1,2,3,4,5].sort(function(x,y){return pk(x)-pk(y)})}
 function pol(i){return P[pk(i)]}
