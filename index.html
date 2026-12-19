@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FunnelFlow – Projet 1 · Parcours d’achat GA4</title>
+<meta name="claude:search" content="Espace de mission pour six étudiantes analysant le tunnel d’achat du Google Merchandise Store avec GA4 : une mission claire de 12 heures par personne, relecture croisée en anneau, planning en grille sur sept jours, livrables, ressources GA4, flashcards et simulation d’oral chronométrée. Interface sombre style Linear.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#0b0c14;--sb:#10111c;--card:#14162a;--card2:#1a1d36;--tx:#eef0ff;--mu:#9aa0c3;--bd:#262a4a;--ac:#7c6cff;--ac2:#ff5fa2;--am:#f5a524;--ok:#34d399}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f4f5fb;--sb:#fff;--card:#fff;--card2:#f0f1fa;--tx:#171a33;--mu:#5d6285;--bd:#dfe1f0;--ac:#5b49f0}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f5fb;--sb:#fff;--card:#fff;--card2:#f0f1fa;--tx:#171a33;--mu:#5d6285;--bd:#dfe1f0;--ac:#5b49f0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--ac) 22%,transparent),transparent),var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:262px 1fr;min-height:100%}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+aside{background:var(--sb);border-right:1px solid var(--bd);padding:18px 14px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;gap:12px;align-items:center;padding:4px 6px 18px}
+.logo i{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;color:#fff;box-shadow:0 8px 24px -8px var(--ac)}
+.logo b{font-size:18px;display:block}.logo small{color:var(--mu);font-size:12px}
+.sec{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:16px 8px 6px}
+.n{display:flex;gap:12px;align-items:center;border:0;background:none;color:var(--mu);padding:10px 12px;border-radius:12px;width:100%;text-align:left;cursor:pointer;font:inherit;transition:.15s}
+.n:hover{background:var(--card2);color:var(--tx)}
+.n.on{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 28%,transparent),transparent);color:var(--tx);box-shadow:inset 2px 0 var(--ac)}
+.sp{flex:1}
+select,input,button{font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:9px 12px}
+button{cursor:pointer;transition:.15s}button:hover{border-color:var(--ac)}
+.btn{display:inline-flex;gap:8px;align-items:center;background:linear-gradient(135deg,var(--ac),#9b6cff);border:0;color:#fff;font-weight:600;padding:10px 16px;box-shadow:0 8px 20px -10px var(--ac)}
+.ghost{display:inline-flex;gap:8px;align-items:center}
+main{padding:28px 34px 70px;max-width:1240px;width:100%}
+h1{margin:0;font-size:28px;letter-spacing:-.02em}h2{font-size:17px;margin:26px 0 12px}
+.mu{color:var(--mu)}.sm{font-size:13px}
+.card{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--ac)));border:1px solid var(--bd);border-radius:20px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.bar{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;flex:1;min-width:80px}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .5s}
+.pill{border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:8px 18px;font-weight:600}
+.pill.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.chip{display:inline-block;border:1px solid var(--bd);background:var(--card2);border-radius:99px;padding:5px 14px;font-size:13px;margin:0 6px 6px 0}
+.mis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+.top{border-top:4px solid var(--am)}
+.note{border-left:3px solid var(--ac);background:var(--card2);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:14px}
+.stp{display:flex;gap:14px;border:1px solid var(--bd);border-left:4px solid var(--am);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--card2);cursor:pointer;transition:.2s}
+.stp:hover{transform:translateX(3px)}
+.stp.d{opacity:.55;border-left-color:var(--ok)}.stp.d b{text-decoration:line-through}
+.ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--mu);display:grid;place-items:center;flex:none;margin-top:2px}
+.stp.d .ck{background:var(--ok);border-color:var(--ok);color:#06231a}
+.ck svg{width:16px;height:16px;opacity:0}.stp.d .ck svg{opacity:1}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.gt{display:grid;grid-template-columns:150px repeat(7,minmax(120px,1fr));gap:6px;min-width:1010px}
+.gt>div{min-height:54px}
+.gh{font-size:12px;color:var(--mu);text-align:center}
+.blk{border-radius:10px;padding:6px 8px;font-size:12px;color:#fff;margin-bottom:4px;cursor:pointer;line-height:1.25}
+.blk.d{opacity:.4;text-decoration:line-through}
+.col{grid-column:span 2;background:repeating-linear-gradient(45deg,var(--card2),var(--card2) 8px,var(--card) 8px,var(--card) 16px);border:1px dashed var(--ac);border-radius:10px;padding:8px;font-size:12px;text-align:center}
+.flow{display:flex;align-items:stretch;overflow-x:auto;padding:2px}
+.nd{flex:1 0 180px;border:1px solid var(--bd);border-top:3px solid var(--c);border-radius:16px;padding:12px;background:var(--card2);cursor:pointer;transition:.2s}
+.nd:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px var(--c)}
+.nd.d{opacity:.5}.nd.d>b{text-decoration:line-through}
+.nd>b{display:block;margin:8px 0 2px;font-size:14px;line-height:1.3}
+.nd.fin{border-style:dashed;cursor:default;background:transparent}.nd.fin:hover{transform:none;box-shadow:none}
+.num{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.num svg{width:16px;height:16px}
+.cn{flex:0 0 36px;display:grid;place-items:center;color:var(--mu)}
+.hb{height:4px;background:var(--bd);border-radius:4px;margin-top:8px}.hb b{display:block;height:100%;background:var(--c);border-radius:4px}
+.tl{border-left:2px solid var(--bd);margin-left:10px;padding-left:24px}
+.tr{position:relative;margin-bottom:22px}
+.dt{position:absolute;left:-33px;top:6px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 0 0 4px var(--bg)}
+.gtb{min-width:1100px}.gtb td,.gtb th{vertical-align:top;border:1px solid var(--bd);padding:8px}.gtb th{text-align:center;color:var(--tx)}.blk.rlc{background:transparent;border:1px dashed var(--ac);color:var(--mu)}.ov{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}td,th{border-bottom:1px solid var(--bd);padding:12px 8px;text-align:left;vertical-align:top;font-size:14px}th{color:var(--mu);font-weight:500}
+.fc{min-height:210px;display:grid;place-items:center;text-align:center;cursor:pointer;padding:28px;font-size:19px}
+.tm{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.fun polygon{opacity:0;animation:in .6s forwards}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+#toast{position:fixed;bottom:22px;right:22px;background:var(--ok);color:#06231a;padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
+@media(max-width:900px){body{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.sec,.sp{display:none}.n{width:auto;padding:8px 10px}.mis{grid-template-columns:1fr}main{padding:18px}}
+</style>
+</head>
+<body>
+<aside id="sb"></aside>
+<main id="v"></main>
+<div id="toast"></div>
+<script>
+var IC={grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M17 4.5a3.5 3.5 0 010 7M22 20c0-2.5-1.5-4-4-5"/>',db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" transform="translate(0 -1)"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',arrow:'<path d="M7 17L17 7M8 7h9v9"/>',book:'<path d="M4 4h10a4 4 0 014 4v13H8a4 4 0 01-4-4zM4 17a4 4 0 014-4h10"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',loop:'<path d="M3 12a9 9 0 0115-6.7L21 8M21 3v5h-5M21 12a9 9 0 01-15 6.7L3 16M3 21v-5h5"/>',dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="16" r="1"/><circle cx="12" cy="12" r="1"/>',gh:'<path d="M9 19c-4 1.2-4-2-6-2.5M15 21v-3.2a2.8 2.8 0 00-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1-.3-3.3 1.3a11.400 11.400 0 00-6 0C6.700 2.900 5.700 3.200 5.700 3.200a4.300 4.300 0 00-.1 3.200A4.600 4.600 0 004.300 9.600c0 4.600 2.800 5.700 5.500 6a2.800 2.800 0 00-.8 2.200V21"/>'};
+function ic(n){return'<svg viewBox="0 0 24 24">'+IC[n]+'</svg>'}
+var M=[["Samah Boudallaa","Samah","Samah-boudallaa","#7c6cff","#c25bff"],["Chaymae El Bahloul","Chaymae","Chaymae-El-Bahloul","#ff5fa2","#ff8a5f"],["Khadija Rizqy","Khadija R.","khadija-rizqy","#f5a524","#34d399"],["Khadija El Basri","Khadija E.","KhadijaElBasri","#22c1f0","#7c6cff"],["Nezha En-naji El Idrissi","Nezha","Nezha-en-naji-el-idrissi","#34d399","#22c1f0"],["Majda Chaaboun","Majda","majda-chaaboun","#ef4444","#f5a524"]];
+var L={demo:["Accès à la démo GA4","https://support.google.com/analytics/answer/6367342?hl=fr"],ga:["Ouvrir GA4","https://analytics.google.com/analytics/web/"],fun:["Aide : exploration du tunnel","https://support.google.com/analytics/answer/9327974?hl=fr"],coh:["Aide : exploration de cohorte","https://support.google.com/analytics/answer/9670133?hl=fr"],eco:["Événements e-commerce GA4","https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?hl=fr"],lk:["Looker Studio","https://lookerstudio.google.com/"],st:["Boutique étudiée","https://www.googlemerchandisestore.com/"]};
+var P=[
+{id:"A",n:"Cadrage & plan de mesure",o:"Fixer le cadre commun : événements disponibles, période, dénominateur, problématique et questions d’analyse.",l:"Plan de mesure + journal de décisions",t:"GA4 démo · Rapport Événements",ro:"Animer le point de 15 min chaque jour",orl:["Événements e-commerce GA4","Sessions vs utilisateurs","Plan de mesure"],q:[["Pourquoi figer période et dénominateur dès J1 ?","Pour que tous les KPI soient comparables et vérifiables : sessions et utilisateurs donnent des taux différents."],["Que faire si un événement manque dans GA4 ?","Le signaler explicitement et adapter l’analyse, sans supposition."]],
+s:[[1,"Vérifier les événements disponibles","Rapports > Engagement > Événements : noter si view_item, add_to_cart, begin_checkout et purchase existent. Tableau disponible / indisponible avec capture.",3,"demo"],[1,"Figer la période et le dénominateur","Choisir une période cohérente avec les données GA4 et décider sessions ou utilisateurs. À consigner dans le journal des décisions.",2,""],[2,"Rédiger contexte, problématique et questions","Présenter la boutique et le parcours d’achat, reformuler la problématique, écrire 4 à 6 questions d’analyse précises.",4,"st"],[3,"Écrire le plan de mesure","Tableau : événements, dimensions, métriques, KPI, rapport source, éléments indisponibles et adaptations.",3,"eco"]]},
+{id:"B",n:"Acquisition & qualité du trafic",o:"Comparer les canaux qui alimentent le tunnel : distinguer volume de sessions et qualité du trafic.",l:"Tableau comparatif des canaux + section Acquisition",t:"GA4 · Acquisition de trafic",ro:"Vérifier les captures : rapport, période, commentaire",orl:["Volume vs qualité","Groupes de canaux GA4","Revenu par session"],q:[["Volume ou qualité du trafic ?","Volume = nombre de sessions ; qualité = ce qu’elles produisent : ajout au panier, achat, revenu par session."],["Pourquoi comparer les canaux sur le même dénominateur ?","Sans dénominateur commun, les taux ne sont pas comparables entre canaux."]],
+s:[[2,"Lister les canaux principaux","Rapports > Acquisition > Acquisition de trafic : relever les groupes de canaux sur la période retenue, avec capture.",2,"ga"],[2,"Comparer les métriques par canal","Pour chaque canal : sessions, taux d’engagement, ajouts au panier, achats, revenus, selon disponibilité.",3,""],[3,"Calculer volume vs qualité","Taux d’ajout au panier, taux d’achat et revenu par session par canal, avec formule et dénominateur écrits.",4,""],[4,"Rédiger la section Acquisition","Séparer faits, interprétations et hypothèses ; relier les canaux aux pertes du tunnel.",3,""]]},
+{id:"C",n:"Produits & événements e-commerce",o:"Repérer les produits et interactions qui précèdent l’ajout au panier, et définir chaque KPI du projet.",l:"Analyse produits + dictionnaire des KPI",t:"GA4 · Achats e-commerce",ro:"Tenir le dictionnaire des KPI de toute l’équipe",orl:["Taux d’ajout au panier","Événements view_item / add_to_cart","Dictionnaire des KPI"],q:[["Comment calculer un taux d’ajout au panier ?","Sessions ou utilisateurs avec add_to_cart / dénominateur choisi × 100."],["Que doit contenir une ligne du dictionnaire des KPI ?","Définition, formule, dénominateur, période, source, résultat, interprétation et limites."]],
+s:[[2,"Lire le rapport Achats e-commerce","Rapports > Monétisation > Achats e-commerce : articles vus, ajoutés au panier, achetés.",3,"ga"],[3,"Repérer les vues sans ajout au panier","Lister les produits très vus mais peu ajoutés ; calculer le taux d’ajout au panier par produit ou catégorie.",3,""],[3,"Étudier les interactions avant panier","Vérifier la disponibilité de select_item, view_item_list, view_promotion, search.",3,"eco"],[4,"Compléter le dictionnaire des KPI","Un tableau : définition, formule, dénominateur, période, source, résultat, limites, pour chaque KPI.",3,""]]},
+{id:"D",n:"Tunnel d’achat & abandons",o:"Construire le tunnel chiffré et mesurer la perte entre chaque étape.",l:"Tunnel chiffré + section Tunnel + contrôle des chiffres",t:"GA4 · Explorer > Exploration du tunnel",ro:"Contrôler la cohérence des chiffres du groupe",orl:["Taux de progression","Taux d’abandon","Exploration du tunnel"],q:[["Comment calcule-t-on l’abandon entre deux étapes ?","100 % − taux de progression, avec progression = étape suivante / étape précédente × 100."],["Pourquoi ne pas conclure à une cause depuis le tunnel ?","Le tunnel montre où l’on perd, pas pourquoi : corrélation n’est pas causalité."]],
+s:[[2,"Créer l’exploration de tunnel","Explorer > Exploration du tunnel : session → view_item → add_to_cart → begin_checkout → purchase, selon disponibilité.",3,"fun"],[3,"Calculer progression et abandon","Effectifs par étape, taux de progression et taux d’abandon, calculs visibles.",3,""],[3,"Identifier les pertes majeures","Classer les transitions par perte et désigner l’étape candidate à l’optimisation.",2,""],[4,"Rédiger la section Tunnel et contrôler","Graphique interprété ; vérifier que tous les pôles utilisent la même période et le même dénominateur.",4,""]]},
+{id:"E",n:"Segmentation & cohortes",o:"Comparer le tunnel selon l’appareil, le canal et le type de visiteur, et étudier le retour des visiteurs.",l:"Tunnels segmentés + comparaisons interprétées",t:"GA4 · Dimensions + Exploration de cohorte",ro:"Mise en forme du rapport et des graphiques",orl:["Segments GA4","Nouveaux vs récurrents","Cohortes"],q:[["Pourquoi segmenter le tunnel ?","Un taux global masque des écarts entre appareils, canaux ou types de visiteurs."],["Que faire si les cohortes sont indisponibles ?","Le dire et expliquer pourquoi, sans les remplacer par une supposition."]],
+s:[[3,"Segmenter le tunnel par appareil","Reprendre l’exploration de D, ajouter la catégorie d’appareil : mobile, ordinateur, tablette.",3,"fun"],[3,"Segmenter le tunnel par canal","Comparer les taux de progression selon le canal d’acquisition.",3,""],[4,"Nouveaux, récurrents et cohortes","Comparer si disponible ; explorer la cohorte si les données le permettent.",3,"coh"],[5,"Interpréter les écarts","Expliquer les différences entre segments, avec limites et sans causalité.",3,""]]},
+{id:"F",n:"Diagnostic, A/B & recommandations",o:"Désigner l’étape prioritaire, formuler deux hypothèses et concevoir un test A/B avec un seul changement.",l:"Diagnostic + hypothèses + protocole A/B + recommandations",t:"Résultats de D et E · Tableaux du groupe",ro:"Plan de l’oral et relecture finale",orl:["Protocole A/B","Hypothèse prioritaire","Garde-fous et règle de décision"],q:[["Pourquoi un seul changement dans le test A/B ?","Pour isoler l’effet : avec deux changements on ne sait pas lequel agit."],["Que contient un protocole A/B ?","Objectif, population, versions A/B, répartition, durée, KPI principal, garde-fous, règle de décision."]],
+s:[[4,"Identifier l’étape prioritaire","À partir de D et E : où la perte est-elle la plus forte et la plus actionnable ?",2,""],[5,"Formuler 2 hypothèses et choisir","Exemples : frais plus visibles, formulaire simplifié, réassurance. Justifier la prioritaire.",3,""],[5,"Concevoir le protocole A/B","Objectif, population, versions, répartition, durée, KPI principal, garde-fous, règle de décision. Rien n’est déployé sur le vrai site.",4,""],[6,"Recommandations, limites, conclusion","Classer par impact et facilité ; rappeler GA4 seul, données historiques, corrélation ≠ causalité.",3,""]]}];
+var DAYS=["Lancement et cadrage","Collecte dans GA4","Analyses de pôle","Mise en commun","Diagnostic et A/B","Assemblage du rapport","Relecture et oral"];
+var DL=[["Rapport écrit structuré (assemblage)","A"],["Captures GA4 commentées","B"],["Dictionnaire des KPI","C"],["Tunnel chiffré","D"],["Segmentation et cohortes","E"],["Hypothèses, protocole A/B, recommandations et limites","F"],["Dashboard Looker Studio (si validé par l’enseignante)","*"]];
+var S={off:0,st:{},dl:{},day:1,tab:"home",me:0,th:""};
+try{var r=localStorage.getItem("ff3");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function sv(){try{localStorage.setItem("ff3",JSON.stringify(S))}catch(e){}}
+function pk(i){return(i-S.off+12)%6}
+function ordr(){return[0,1,2,3,4,5].sort(function(x,y){return pk(x)-pk(y)})}
+function pol(i){return P[pk(i)]}
+function ow(k){return(k+S.off)%6}
+function key(k,j){return P[k].id+j}
+function done(k,j){return !!S.st[key(k,j)]}
+function pc(k){var n=0;P[k].s.forEach(function(_,j){if(done(k,j))n++});return Math.round(n/4*100)}
+function tot(){var s=0;for(var k=0;k<6;k++)s+=pc(k);return Math.round(s/6)}
+function hrs(k){return P[k].s.reduce(function(a,x){return a+x[3]},0)}
+function av(i,sz){return'<span class="av" style="width:'+(sz||42)+'px;height:'+(sz||42)+'px;background:linear-gradient(135deg,'+M[i][3]+','+M[i][4]+')">'+M[i][0].split(" ").map(function(w){return w[0]}).slice(0,2).join("")+"</span>"}
+function gh(i){return'<a href="https://github.com/'+M[i][2]+'" target="_blank" rel="noopener" class="ghost">'+ic("gh")+" GitHub</a>"}
+function lk(c){return c?' · <a href="'+L[c][1]+'" target="_blank" rel="noopener">'+L[c][0]+"</a>":""}
+function bar(v){return'<div class="bar"><b style="width:'+v+'%"></b></div>'}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.className="on";setTimeout(function(){t.className=""},2200)}
+var TABS=[["home","grid","Tableau de bord","Piloter"],["me","user","Ma mission"],["plan","cal","Planning"],["team","users","Équipe & relecture","Équipe & données"],["deliv","box","Livrables"],["res","db","Données GA4"],["cards","layers","Flashcards Q&R","S’entraîner"],["oral","timer","Simulation orale"]];
+var fi=0,fo=false,fk=-1,tmv=null,tmn=90,oq=null;
+function side(){var h='<div class="logo"><i>F</i><div><b>FunnelFlow</b><small>Projet 1 · Parcours d’achat GA4</small></div></div>';
+TABS.forEach(function(t){if(t[3])h+='<div class="sec">'+t[3]+"</div>";h+='<button class="n '+(S.tab==t[0]?"on":"")+'" data-t="'+t[0]+'">'+ic(t[1])+t[2]+"</button>"});
+h+='<div class="sp"></div><div class="sec">Je suis</div><select id="me">'+M.map(function(m,i){return'<option value="'+i+'"'+(i==S.me?" selected":"")+">"+m[0]+"</option>"}).join("")+'</select><button class="n" data-a="th" style="margin-top:8px">'+ic("sun")+"Thème clair / sombre</button>";
+document.getElementById("sb").innerHTML=h}
+function ring(v,sz){var r=sz/2-8,c=2*Math.PI*r;return'<svg viewBox="0 0 '+sz+" "+sz+'" style="width:'+sz+"px;height:"+sz+'px"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" stroke="var(--bd)" stroke-width="9"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" stroke="url(#g)" stroke-width="9" stroke-dasharray="'+c*v/100+" "+c+'" transform="rotate(-90 '+sz/2+" "+sz/2+')"/><defs><linearGradient id="g"><stop offset="0" stop-color="#7c6cff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><text x="50%" y="54%" text-anchor="middle" fill="var(--tx)" stroke="none" font-size="'+sz/4+'" font-weight="800">'+v+"%</text></svg>"}
+function funnel(){var N=["Session","view_item","add_to_cart","begin_checkout","purchase"],h='<svg class="fun" viewBox="0 0 700 150" style="width:100%;height:auto"><defs>';
+N.forEach(function(_,i){h+='<linearGradient id="f'+i+'"><stop offset="0" stop-color="hsl('+(255+i*26)+',80%,62%)"/><stop offset="1" stop-color="hsl('+(262+i*26)+',80%,52%)"/></linearGradient>'});h+="</defs>";
+N.forEach(function(n,i){var x=i*140,a=70-i*10,b=70-(i+1)*10;h+='<polygon style="animation-delay:'+i*.12+'s" fill="url(#f'+i+')" points="'+x+","+(75-a)+" "+(x+136)+","+(75-b)+" "+(x+136)+","+(75+b)+" "+x+","+(75+a)+'"/><text x="'+(x+68)+'" y="80" text-anchor="middle" fill="#fff" stroke="none" font-size="13" font-weight="700">'+n+"</text>"});return h+"</svg>"}
+function steps(k,i){return P[k].s.map(function(s,j){var d=done(k,j);return'<div class="stp '+(d?"d":"")+'" data-s="'+key(k,j)+'"><span class="ck">'+ic("check")+'</span><div><b>'+(j+1)+". "+s[1]+'</b><div class="mu sm">'+s[2]+'</div><div class="mu sm" style="margin-top:4px">Jour '+s[0]+" · "+s[3]+" h"+lk(s[4])+"</div></div></div>"}).join("")}
+function view(){side();var v=document.getElementById("v"),h="",t=S.tab,me=S.me;
+if(t=="home"){h+='<div class="row" style="justify-content:space-between"><div><h1>Bonjour '+M[me][1]+'</h1><div class="mu">Six missions claires, 12 h chacune. Avancement du projet :</div></div>'+ring(tot(),96)+'</div><div class="card" style="margin-top:16px"><b>Le tunnel à analyser</b><div class="mu sm" style="margin-bottom:6px">Chaque transition est une perte à mesurer dans GA4. Événements à confirmer avant toute analyse.</div>'+funnel()+"</div>";
+h+='<h2>Jour du projet</h2><div class="row">'+DAYS.map(function(d,i){return'<button class="pill '+(S.day==i+1?"on":"")+'" data-d="'+(i+1)+'">J'+(i+1)+"</button>"}).join("")+'</div><p><b>J'+S.day+" · "+DAYS[S.day-1]+"</b></p>";
+var td=[];P.forEach(function(p,k){p.s.forEach(function(s,j){if(s[0]==S.day)td.push([k,j])})});
+h+=td.length?'<div class="grid">'+td.map(function(x){var o=ow(x[0]),s=P[x[0]].s[x[1]];return'<div class="stp '+(done(x[0],x[1])?"d":"")+'" data-s="'+key(x[0],x[1])+'">'+av(o,36)+"<div><b>"+s[1]+'</b><div class="mu sm">'+M[o][1]+" · "+s[3]+" h</div></div></div>"}).join("")+"</div>":'<div class="card mu">'+(S.day>=6?"Journée collective : assemblage du rapport, relecture croisée puis préparation de l’oral, tous ensemble.":"Aucune tâche individuelle ce jour-là.")+"</div>";
+h+='<h2>Équipe</h2><div class="grid">'+ordr().map(function(i){var m=M[i],k=pk(i);return'<div class="card top" style="border-top-color:'+m[3]+'"><div class="row">'+av(i)+"<div><b>"+m[0]+'</b><div class="sm">'+gh(i)+'</div></div></div><div class="mu sm" style="margin:10px 0 4px">Pôle '+(k+1)+" · "+P[k].n+" · "+hrs(k)+" h</div><div class='row'>"+bar(pc(k))+"<b>"+pc(k)+"%</b></div></div>"}).join("")+"</div>"}
+if(t=="me"){var k=pk(me),p=P[k],rv=ow((k+1)%6),rb=ow((k+5)%6);
+h+="<h1>Ma mission</h1><p class='mu'>Choisis ton profil : tu vois exactement quoi faire, avec quoi, et ce que tu dois savoir expliquer.</p><div class='row' style='margin-bottom:16px'>"+ordr().map(function(i){return'<button class="pill '+(i==me?"on":"")+'" data-m="'+i+'">Pôle '+(pk(i)+1)+" · "+M[i][1]+"</button>"}).join("")+"</div>";
+h+='<div class="mis"><div class="card top"><div class="row">'+av(me,56)+"<div><b style='font-size:20px'>"+M[me][0]+"</b><div class='mu sm'>Pôle "+(k+1)+" · "+p.n+" · "+hrs(k)+" h</div></div><span style='margin-left:auto'>"+gh(me)+"</span></div><p><b>Objectif :</b> "+p.o+"</p><div class='row'>"+bar(pc(k))+"<b>"+pc(k)+"%</b></div><p class='mu sm'><b>Livrable :</b> "+p.l+"</p><p class='mu sm'><b>Outils :</b> "+p.t+"</p><p class='mu sm'><b>Rôle d’équipe :</b> "+p.ro+"</p><b>À maîtriser pour l’oral</b><div style='margin-top:8px'>"+p.orl.map(function(c){return'<span class="chip">'+c+"</span>"}).join("")+"</div><div class='note'>Tu relis le pôle de <b>"+M[rv][1]+"</b> ("+pol(rv).n+").</div><div class='note'>Ton pôle est relu par <b>"+M[rb][1]+"</b>.</div><button class='btn' data-q='"+k+"' style='margin-top:10px'>"+ic("layers")+"Mes questions</button></div>";
+h+='<div class="card"><b style="font-size:17px">Étapes à réaliser (clique pour valider)</b><div style="margin-top:14px">'+steps(k,me)+"</div></div></div>"}
+if(t=="plan"){var pv=S.pv||"gantt",AR=ic("arrow").replace("M7 17L17 7M8 7h9v9","M5 12h14M13 6l6 6-6 6");
+h+="<h1>Planning</h1><p class='mu'>Toujours dans l’ordre : Pôle 1, Pôle 2… Pôle 6, et pour chaque pôle étape 1, puis 2, puis 3, puis 4. Clique sur une étape pour la valider.</p><div class='row' style='margin:12px 0'>"+[["gantt","Diagramme de Gantt"],["who","Parcours par pôle"],["day","Par jour"]].map(function(x){return"<button class='pill "+(pv==x[0]?"on":"")+"' data-pv='"+x[0]+"'>"+x[1]+"</button>"}).join("")+"</div>";
+if(pv=="gantt"){h+="<div class='card ov'><table class='gtb'><tr><th style='width:170px'>Pôle</th>"+DAYS.map(function(d,i){return"<th>J"+(i+1)+"<br><span class='mu sm' style='font-weight:400'>"+d+"</span></th>"}).join("")+"<th>Total</th></tr>";
+for(var k=0;k<6;k++){var i=ow(k),m=M[i],rk=(k+1)%6;h+="<tr><td><div class='row' style='flex-wrap:nowrap'>"+av(i,34)+"<div><b>Pôle "+(k+1)+"</b><div class='mu sm'>"+m[1]+"</div></div></div></td>";
+for(var d=1;d<=7;d++){h+="<td>";P[k].s.forEach(function(s,j){if(s[0]==d)h+='<div class="blk '+(done(k,j)?"d":"")+'" data-s="'+key(k,j)+'" style="background:linear-gradient(135deg,'+m[3]+","+m[4]+')"><b>'+(j+1)+".</b> "+s[1]+" · "+s[3]+" h</div>"});
+if(d==6)h+='<div class="blk rlc">Relire le pôle '+(rk+1)+" ("+M[ow(rk)][1]+")</div>";if(d==7)h+='<div class="blk rlc">Oral et relecture finale</div>';h+="</td>"}
+h+="<td><b>"+hrs(k)+" h</b></td></tr>"}h+="</table></div>"}
+if(pv=="who"){for(var k=0;k<6;k++){var i=ow(k),m=M[i],rk=(k+1)%6;h+='<div class="card" style="margin-bottom:14px"><div class="row" style="margin-bottom:12px">'+av(i,40)+"<div><b>Pôle "+(k+1)+" · "+P[k].n+"</b><div class='mu sm'>"+m[0]+" · "+hrs(k)+" h</div></div><div class='row' style='margin-left:auto;min-width:150px'>"+bar(pc(k))+"<b>"+pc(k)+"%</b></div></div><div class='flow' style='--c:"+m[3]+"'>";
+P[k].s.forEach(function(s,j){if(j)h+='<div class="cn">'+AR+"</div>";h+='<div class="nd '+(done(k,j)?"d":"")+'" data-s="'+key(k,j)+'"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="num">'+(j+1)+'</span><span class="tag">J'+s[0]+"</span></div><b>"+s[1]+'</b><div class="mu sm">'+s[3]+' h</div><div class="hb"><b style="width:'+s[3]*25+'%"></b></div></div>'});
+h+='<div class="cn">'+AR+'</div><div class="nd fin"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="num">'+ic("check")+'</span><span class="tag">J6</span></div><b>Relire le pôle '+(rk+1)+" ("+M[ow(rk)][1]+')</b><div class="mu sm">Puis sprint collectif</div></div></div></div>'}}
+if(pv=="day"){h+='<div class="tl">';for(var d=1;d<=7;d++){h+='<div class="tr"><span class="dt"></span><b>J'+d+" · "+DAYS[d-1]+"</b>";var any=false;for(var k=0;k<6;k++)P[k].s.forEach(function(s,j){if(s[0]==d){any=true;var i=ow(k);h+='<div class="stp '+(done(k,j)?"d":"")+'" data-s="'+key(k,j)+'" style="border-left-color:'+M[i][3]+';padding:10px;margin:8px 0">'+av(i,32)+"<div><b>"+s[1]+'</b><div class="mu sm">Pôle '+(k+1)+" · "+M[i][1]+" · étape "+(j+1)+" · "+s[3]+" h</div></div></div>"}});
+if(d>=6)h+='<div class="note">'+(d==6?"Chacun relit le pôle suivant, puis le rapport est assemblé ensemble.":"Relecture finale et répétition de l’oral, tous les six.")+"</div>";else if(!any)h+='<div class="note">Aucune tâche individuelle.</div>';h+="</div>"}h+="</div>"}}
+if(t=="team"){h+="<h1>Équipe & relecture croisée</h1><p class='mu'>Les pôles sont toujours numérotés de 1 à 6. Chaque personne relit le pôle suivant ; le pôle 6 est relu par le pôle 1 en boucle. Les rôles tournent sans changer la charge.</p><div class='row' style='margin:14px 0'><button class='btn' data-a='rot'>"+ic("loop")+"Faire tourner les pôles</button><button class='ghost' data-a='rnd'>"+ic("dice")+"Tirage au sort</button></div>";
+var svg='<svg viewBox="0 0 420 420" style="width:100%;max-width:440px"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ac)" stroke="none"/></marker></defs>';
+var pt=[0,1,2,3,4,5].map(function(k){var a=-Math.PI/2+k*Math.PI/3;return[210+150*Math.cos(a),210+150*Math.sin(a)]});
+pt.forEach(function(p,k){var q=pt[(k+1)%6],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.sqrt(dx*dx+dy*dy),u=[dx/l,dy/l];svg+='<line x1="'+(p[0]+u[0]*38)+'" y1="'+(p[1]+u[1]*38)+'" x2="'+(q[0]-u[0]*40)+'" y2="'+(q[1]-u[1]*40)+'" stroke="var(--ac)" stroke-width="2" marker-end="url(#ar)"/>'});
+pt.forEach(function(p,k){var i=ow(k);svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="30" fill="'+M[i][3]+'"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" fill="#fff" stroke="none" font-weight="700" font-size="13">'+M[i][1].split(" ")[0].slice(0,7)+'</text><text x="'+p[0]+'" y="'+(p[1]+48)+'" text-anchor="middle" fill="var(--mu)" stroke="none" font-size="11">Pôle '+(k+1)+"</text>"});
+svg+='<text x="210" y="205" text-anchor="middle" fill="var(--mu)" stroke="none" font-size="12">relit</text><text x="210" y="222" text-anchor="middle" fill="var(--mu)" stroke="none" font-size="12">le suivant</text></svg>';
+h+='<div class="mis"><div class="card" style="display:grid;place-items:center">'+svg+'</div><div class="grid" style="grid-template-columns:1fr">'+ordr().map(function(i){var m=M[i],k=pk(i);return'<div class="card top" style="padding:14px;border-top-color:'+m[3]+'"><div class="row">'+av(i,38)+"<div><b>"+m[0]+"</b><div class='mu sm'>Pôle "+(k+1)+" · "+P[k].n+"</div></div><span style='margin-left:auto'>"+gh(i)+"</span></div></div>"}).join("")+"</div></div>";
+var H=P.map(function(p,k){return hrs(k)}),ok=H.every(function(x){return x==H[0]})&&P.every(function(p){return p.s.length==4});
+h+="<h2>Vérification de l’équilibre : "+(ok?"charge identique pour les six":"écart détecté")+"</h2><div class='card ov'><table><tr><th>Pôle</th><th>Membre</th><th>Étapes</th><th>Heures</th><th>Relit</th><th>Relu par</th><th>Rôle d’équipe</th></tr>"+P.map(function(p,k){return"<tr><td><b>"+(k+1)+"</b> · "+p.n+"</td><td>"+M[ow(k)][1]+"</td><td>"+p.s.length+"</td><td>"+hrs(k)+" h</td><td>Pôle "+((k+1)%6+1)+"</td><td>Pôle "+((k+5)%6+1)+"</td><td>"+p.ro+"</td></tr>"}).join("")+"</table></div>"}
+if(t=="deliv"){h+="<h1>Livrables</h1><p class='mu'>Un livrable principal par pôle, dans l’ordre des pôles. Tout le monde relit.</p><div class='card ov' style='margin-top:14px'><table><tr><th>Livrable</th><th>Responsable</th><th>Statut</th></tr>"+DL.map(function(d,i){var k=P.map(function(p){return p.id}).indexOf(d[1]),s=S.dl[i]||0,who=k<0?"Toute l’équipe (optionnel)":av(ow(k),28)+"Pôle "+(k+1)+" · "+M[ow(k)][1];return"<tr><td>"+d[0]+"</td><td><div class='row'>"+who+"</div></td><td><select data-l='"+i+"'>"+["À faire","En cours","Terminé"].map(function(x,q){return"<option value='"+q+"'"+(s==q?" selected":"")+">"+x+"</option>"}).join("")+"</select></td></tr>"}).join("")+"</table></div>"}
+if(t=="res"){var R=[["Propriété de démonstration GA4","Accès","Tous","demo"],["Événements","Rapports > Engagement > Événements","A","ga"],["Acquisition de trafic","Rapports > Acquisition","B","ga"],["Achats e-commerce","Rapports > Monétisation","C","ga"],["Exploration du tunnel","Explorer > Exploration du tunnel","D, E","fun"],["Exploration de cohorte","Explorer > Exploration de cohorte","E","coh"],["Événements e-commerce","Documentation des événements","A, C","eco"],["Dashboard (optionnel)","Looker Studio, si validé","D","lk"]];
+h+="<h1>Données GA4</h1><p class='mu'>Les données de la démo sont historiques. Les chemins de menu peuvent varier selon la version de l’interface.</p><div class='card ov' style='margin-top:14px'><table><tr><th>Ressource</th><th>Chemin</th><th>Pôle</th><th></th></tr>"+R.map(function(x){return"<tr><td><b>"+x[0]+"</b></td><td class='mu'>"+x[1]+"</td><td>"+x[2]+"</td><td><a href='"+L[x[3]][1]+"' target='_blank' rel='noopener' class='ghost'>"+ic("arrow")+"Ouvrir</a></td></tr>"}).join("")+"</table></div>"}
+if(t=="cards"){var C=[];P.forEach(function(p,k){p.q.forEach(function(q){C.push([q[0],q[1],k])})});if(fk>=0)C=C.filter(function(c){return c[2]==fk});if(fi>=C.length)fi=0;var c=C[fi];
+h+="<h1>Flashcards Q&R</h1><div class='row' style='margin:12px 0'><button class='pill "+(fk<0?"on":"")+"' data-fk='-1'>Toutes</button>"+P.map(function(p,k){return"<button class='pill "+(fk==k?"on":"")+"' data-fk='"+k+"'>Pôle "+(k+1)+"</button>"}).join("")+"</div><div class='card fc' data-a='flip'>"+(fo?"<div>"+c[1]+"</div>":"<b>"+c[0]+"</b>")+"</div><div class='row' style='margin-top:12px;justify-content:center'><button data-a='pv'>Précédente</button><span class='mu sm'>"+(fi+1)+" / "+C.length+" · clique pour retourner</span><button data-a='nx'>Suivante</button></div>"}
+if(t=="oral"){h+="<h1>Simulation orale</h1><p class='mu'>Une question tombe sur une personne au hasard. Elle a 90 secondes.</p><div class='card' style='text-align:center;margin-top:14px;padding:34px'>"+(oq?av(oq[2],64)+"<h2 style='margin:10px 0 2px'>"+M[oq[2]][0]+"</h2><div class='mu sm'>Pôle "+(pk(oq[2])+1)+" · "+pol(oq[2]).n+"</div><p style='font-size:20px;margin:18px 0'>"+oq[0]+"</p>":"<p class='mu'>Prête ? Tire une question.</p>")+"<div class='tm' id='tm'>"+Math.floor(tmn/60)+":"+("0"+tmn%60).slice(-2)+"</div><div class='row' style='justify-content:center;margin-top:12px'><button class='btn' data-a='draw'>"+ic("dice")+"Tirer une question</button>"+(oq?"<button data-a='ans'>Voir la réponse</button>":"")+"</div><p id='an' class='mu'></p></div>"}
+v.innerHTML=h}
+function tick(){tmn--;var e=document.getElementById("tm");if(e)e.textContent=Math.floor(tmn/60)+":"+("0"+tmn%60).slice(-2);if(tmn<=0){clearInterval(tmv);tmv=null}}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-t],[data-a],[data-s],[data-d],[data-m],[data-q],[data-fk],[data-pv]");if(!t)return;var d=t.dataset;
+if(d.t)S.tab=d.t;if(d.pv)S.pv=d.pv;if(d.d)S.day=+d.d;if(d.m!==undefined)S.me=+d.m;if(d.fk!==undefined){fk=+d.fk;fi=0;fo=false}
+if(d.q!==undefined){fk=+d.q;fi=0;fo=false;S.tab="cards"}
+if(d.s){var was=S.st[d.s];S.st[d.s]=!was;if(!was){var k=P.map(function(p){return p.id}).indexOf(d.s[0]);if(pc(k)==100)toast("Pôle "+(k+1)+" terminé : bravo "+M[ow(k)][1])}}
+var a=d.a;if(a=="rot")S.off=(S.off+1)%6;
+if(a=="rnd"){var o=S.off;while(o==S.off)o=Math.floor(Math.random()*6);S.off=o}
+if(a=="th"){var r=document.documentElement,c=r.dataset.theme||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark");r.dataset.theme=c=="dark"?"light":"dark"}
+if(a=="flip")fo=!fo;if(a=="nx"){fi++;fo=false}if(a=="pv"){fi=Math.max(0,fi-1);fo=false}
+if(a=="draw"){var k=Math.floor(Math.random()*6),q=P[k].q[Math.floor(Math.random()*2)];oq=[q[0],q[1],ow(k)];tmn=90;clearInterval(tmv);tmv=setInterval(tick,1000)}
+sv();view();if(a=="ans"&&oq)document.getElementById("an").textContent=oq[1]});
+document.addEventListener("change",function(e){var t=e.target;if(t.id=="me")S.me=+t.value;if(t.dataset.l)S.dl[t.dataset.l]=+t.value;sv();view()});
+view();
+</script>
+</body>
+</html>
